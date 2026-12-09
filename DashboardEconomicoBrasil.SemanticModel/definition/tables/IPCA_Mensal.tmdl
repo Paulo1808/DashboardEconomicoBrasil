@@ -1,0 +1,23 @@
+table IPCA_Mensal
+	lineageTag: 42bf880e-eba7-55b1-883e-8311674d8c10
+
+	column Data
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: e6379388-8fad-56c7-8ca8-2d67780bfd15
+		summarizeBy: none
+		sourceColumn: Data
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column IPCA_Mensal
+		dataType: double
+		formatString: 0.00
+		lineageTag: 33b23fed-007b-5cbe-84fe-4236ee0f64b1
+		summarizeBy: sum
+		sourceColumn: IPCA_Mensal
+
+	partition IPCA_Mensal = m
+		mode: import
+		source = fnBCB(433, "IPCA_Mensal")
+

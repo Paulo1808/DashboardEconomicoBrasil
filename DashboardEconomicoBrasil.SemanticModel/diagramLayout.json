@@ -1,0 +1,113 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 969.43934602543072,
+            "y": 124.35930976246789
+          },
+          "nodeIndex": "Medidas",
+          "nodeLineageTag": "a2da5ef0-a7f8-585b-8ca0-4da5e2894f55",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 334.23560038120439,
+            "y": 189.8340861771344
+          },
+          "nodeIndex": "Calendar",
+          "nodeLineageTag": "4f54ce66-6e81-520f-9117-5069a524dcb0",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 256.08747687471617
+          },
+          "nodeIndex": "CDI_Diario",
+          "nodeLineageTag": "1e768807-e18a-55af-8588-0e1264683c13",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 334.19233053344954,
+            "y": 516.71861952493578
+          },
+          "nodeIndex": "Dolar_Venda",
+          "nodeLineageTag": "646f106f-15da-54ac-ac08-e28f7606a826",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 618.43934602543072,
+            "y": 390.039519800957
+          },
+          "nodeIndex": "IPCA_Mensal",
+          "nodeLineageTag": "42bf880e-eba7-55b1-883e-8311674d8c10",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 561.79419729329072,
+            "y": 11.659958318458848
+          },
+          "nodeIndex": "Meta_Selic",
+          "nodeLineageTag": "167c6821-8a3e-5d64-a1b8-7d11fba69b32",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 277.51794174364932,
+            "y": -50
+          },
+          "nodeIndex": "Selic_Diaria",
+          "nodeLineageTag": "32122695-39cc-5a5c-b3a4-7e34e094875e",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Todas as tabelas",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas as tabelas",
+  "defaultDiagram": "Todas as tabelas"
+}

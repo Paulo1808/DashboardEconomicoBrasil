@@ -1,0 +1,23 @@
+table Meta_Selic
+	lineageTag: 167c6821-8a3e-5d64-a1b8-7d11fba69b32
+
+	column Data
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 9a010ae7-d9a7-5983-9e96-b08a5c63247b
+		summarizeBy: none
+		sourceColumn: Data
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Meta_Selic
+		dataType: double
+		formatString: 0.00
+		lineageTag: 1f145bea-f099-5130-b13c-d64a5489a7f2
+		summarizeBy: sum
+		sourceColumn: Meta_Selic
+
+	partition Meta_Selic = m
+		mode: import
+		source = fnBCB(432, "Meta_Selic")
+

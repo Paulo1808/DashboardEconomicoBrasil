@@ -1,0 +1,96 @@
+{
+  "name": "Economia BR - Azul Suave",
+  "dataColors": [
+    "#3B82C4",
+    "#B9D4EE",
+    "#CBD2DB",
+    "#8A94A3",
+    "#6FA8DC",
+    "#E3E8EE",
+    "#5B7C99",
+    "#9DB8D2"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#3A4350",
+  "tableAccent": "#3B82C4",
+  "good": "#3B82C4",
+  "neutral": "#CBD2DB",
+  "bad": "#8A94A3",
+  "maximum": "#3B82C4",
+  "center": "#B9D4EE",
+  "minimum": "#F5F7FA",
+  "textClasses": {
+    "callout": {
+      "fontSize": 26,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#3B82C4"
+    },
+    "title": {
+      "fontSize": 12,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#3A4350"
+    },
+    "header": {
+      "fontSize": 12,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#3A4350"
+    },
+    "label": {
+      "fontSize": 10,
+      "fontFace": "Segoe UI",
+      "color": "#8A94A3"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "*": [
+          {
+            "fontFamily": "Segoe UI",
+            "color": {
+              "solid": {
+                "color": "#8A94A3"
+              }
+            }
+          }
+        ],
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#E3E8EE"
+              }
+            },
+            "radius": 8
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F5F7FA"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    }
+  }
+}

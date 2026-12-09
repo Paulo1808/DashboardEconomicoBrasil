@@ -1,0 +1,23 @@
+table Selic_Diaria
+	lineageTag: 32122695-39cc-5a5c-b3a4-7e34e094875e
+
+	column Data
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 564a5510-9bcc-5fe8-a8c3-2ca0ef3cfe38
+		summarizeBy: none
+		sourceColumn: Data
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Selic_Diaria
+		dataType: double
+		formatString: 0.000000
+		lineageTag: d237fb60-60a6-574c-bd36-d36fdb4b47fe
+		summarizeBy: sum
+		sourceColumn: Selic_Diaria
+
+	partition Selic_Diaria = m
+		mode: import
+		source = fnBCB(11, "Selic_Diaria")
+

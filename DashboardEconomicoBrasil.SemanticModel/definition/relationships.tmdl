@@ -1,0 +1,20 @@
+relationship e83d60a9-1629-5250-bd53-ec589084365e
+	fromColumn: Selic_Diaria.Data
+	toColumn: Calendar.Date
+
+relationship 78e6680d-fc58-5160-af87-ef4514e863df
+	fromColumn: Meta_Selic.Data
+	toColumn: Calendar.Date
+
+relationship da3722c7-d940-5ed6-8b1d-92d6c8528a19
+	fromColumn: CDI_Diario.Data
+	toColumn: Calendar.Date
+
+relationship 6fe9a4d8-face-5860-a455-3babb27a29d6
+	fromColumn: IPCA_Mensal.Data
+	toColumn: Calendar.Date
+
+relationship 1a1fae82-b30c-508f-8c32-651d487cc178
+	fromColumn: Dolar_Venda.Data
+	toColumn: Calendar.Date
+

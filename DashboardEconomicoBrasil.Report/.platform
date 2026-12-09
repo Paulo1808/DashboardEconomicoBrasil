@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "DashboardEconomicoBrasil"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "65c9402b-d9be-5be2-8791-81353152ab4d"
+  }
+}

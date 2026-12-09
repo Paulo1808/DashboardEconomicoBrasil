@@ -1,0 +1,39 @@
+table Dolar_Venda
+	lineageTag: 646f106f-15da-54ac-ac08-e28f7606a826
+
+	column Data
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 9e562f59-ef6a-5c7e-b931-2829c7d914e8
+		summarizeBy: none
+		sourceColumn: Data
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Dolar_Venda
+		dataType: double
+		formatString: 0.0000
+		lineageTag: 4838a582-3158-54eb-95b9-b46c4ce6ddd3
+		summarizeBy: sum
+		sourceColumn: Dolar_Venda
+
+	column Retorno
+		dataType: double
+		formatString: 0.000%
+		lineageTag: 09a305cf-0b71-5e75-93ce-477c0672f056
+		summarizeBy: none
+		sourceColumn: Retorno
+
+	partition Dolar_Venda = m
+		mode: import
+		source =
+				let
+				    Base = fnBCB(1, "Dolar_Venda"),
+				    Ordenada = Table.Sort(Base, {{"Data", Order.Ascending}}),
+				    Valores = List.Buffer(Ordenada[Dolar_Venda]),
+				    Indexada = Table.AddIndexColumn(Ordenada, "i", 0, 1, Int64.Type),
+				    Retorno = Table.AddColumn(Indexada, "Retorno", each if [i] = 0 then null else Valores{[i]} / Valores{[i] - 1} - 1, type nullable number),
+				    Final = Table.RemoveColumns(Retorno, {"i"})
+				in
+				    Final
+

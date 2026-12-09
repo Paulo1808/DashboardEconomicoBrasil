@@ -1,0 +1,278 @@
+table Medidas
+	lineageTag: a2da5ef0-a7f8-585b-8ca0-4da5e2894f55
+
+	measure 'Selic Meta' = LASTNONBLANKVALUE(Meta_Selic[Data], AVERAGE(Meta_Selic[Meta_Selic])) / 100
+		formatString: 0.00%
+		displayFolder: 1 Selic
+		lineageTag: 94834381-ebf6-5fc3-8b90-3d12d4b7efba
+
+	measure 'Selic Efetiva' =
+			VAR taxaDia = LASTNONBLANKVALUE(Selic_Diaria[Data], AVERAGE(Selic_Diaria[Selic_Diaria]))
+			RETURN IF(NOT ISBLANK(taxaDia), POWER(1 + taxaDia / 100, 252) - 1)
+		formatString: 0.00%
+		displayFolder: 1 Selic
+		lineageTag: 71b54158-7994-5142-9ead-1d5fcad40858
+
+	measure 'Selic Variação 12m' =
+			VAR d = MAX(Meta_Selic[Data])
+			VAR atual = [Selic Meta]
+			VAR ant =
+			    CALCULATE(
+			        LASTNONBLANKVALUE(Meta_Selic[Data], AVERAGE(Meta_Selic[Meta_Selic])),
+			        REMOVEFILTERS(Calendar),
+			        REMOVEFILTERS(Meta_Selic),
+			        Meta_Selic[Data] <= EDATE(d, -12)
+			    ) / 100
+			RETURN IF(NOT ISBLANK(ant), (atual - ant) * 100)
+		formatString: +0.00" p.p.";-0.00" p.p.";0.00" p.p."
+		displayFolder: 1 Selic
+		lineageTag: 4b7d895e-2ecd-5ea6-8301-527f484916d5
+
+	measure 'CDI Anualizado' =
+			VAR taxaDia = LASTNONBLANKVALUE(CDI_Diario[Data], AVERAGE(CDI_Diario[CDI_Diario]))
+			RETURN IF(NOT ISBLANK(taxaDia), POWER(1 + taxaDia / 100, 252) - 1)
+		formatString: 0.00%
+		displayFolder: 2 CDI
+		lineageTag: aebc1704-0408-5069-854b-d215d5cfce8b
+
+	measure 'CDI Acum 12m' =
+			VAR d = MAX(CDI_Diario[Data])
+			VAR janela =
+			    FILTER(
+			        ALL(CDI_Diario),
+			        CDI_Diario[Data] > EDATE(d, -12) && CDI_Diario[Data] <= d
+			    )
+			RETURN IF(COUNTROWS(janela) > 200, EXP(SUMX(janela, LN(1 + CDI_Diario[CDI_Diario] / 100))) - 1)
+		formatString: 0.00%
+		displayFolder: 2 CDI
+		lineageTag: bdc361f9-25ae-50e5-95e7-3746bda672bc
+
+	measure 'CDI Acum Período' =
+			IF(
+			    COUNTROWS(CDI_Diario) > 0,
+			    EXP(SUMX(CDI_Diario, LN(1 + CDI_Diario[CDI_Diario] / 100))) - 1
+			)
+		formatString: 0.00%
+		displayFolder: 2 CDI
+		lineageTag: e01d6b87-dd65-5963-86d9-a8aaa3b4e46e
+
+	measure 'Rendimento de R$ 10 mil' = 10000 * [CDI Acum 12m]
+		formatString: "R$ "#,0
+		displayFolder: 2 CDI
+		lineageTag: b0b82c5a-848b-5acb-85e2-c522cf7e2469
+
+	measure 'Spread Meta x CDI' = IF(NOT ISBLANK([Selic Meta]) && NOT ISBLANK([CDI Anualizado]), ([Selic Meta] - [CDI Anualizado]) * 100)
+		formatString: +0.00" p.p.";-0.00" p.p.";0.00" p.p."
+		displayFolder: 2 CDI
+		lineageTag: 35e1b677-c641-5cf1-a7d6-26141ac82a2a
+
+	measure 'IPCA Mês' = SUM(IPCA_Mensal[IPCA_Mensal]) / 100
+		formatString: 0.00%
+		displayFolder: 3 IPCA
+		lineageTag: ab0bad42-b07f-559a-a625-6f3d982308ea
+
+	measure 'IPCA Último Mês' = LASTNONBLANKVALUE(IPCA_Mensal[Data], SUM(IPCA_Mensal[IPCA_Mensal])) / 100
+		formatString: 0.00%
+		displayFolder: 3 IPCA
+		lineageTag: 297d2d80-7b43-566d-ba22-aba2e5875b09
+
+	measure 'IPCA 12m' =
+			VAR d = MAX(IPCA_Mensal[Data])
+			VAR janela =
+			    FILTER(
+			        ALL(IPCA_Mensal),
+			        IPCA_Mensal[Data] > EDATE(d, -12) && IPCA_Mensal[Data] <= d
+			    )
+			RETURN IF(COUNTROWS(janela) = 12, EXP(SUMX(janela, LN(1 + IPCA_Mensal[IPCA_Mensal] / 100))) - 1)
+		formatString: 0.00%
+		displayFolder: 3 IPCA
+		lineageTag: 7fe390c2-4f10-5609-ab75-8c1025567237
+
+	measure 'IPCA Acum Período' =
+			IF(
+			    COUNTROWS(IPCA_Mensal) > 0,
+			    EXP(SUMX(IPCA_Mensal, LN(1 + IPCA_Mensal[IPCA_Mensal] / 100))) - 1
+			)
+		formatString: 0.00%
+		displayFolder: 3 IPCA
+		lineageTag: f831cde2-2267-5640-b2d7-44c3a0c1f0ec
+
+	measure 'IPCA Meta' = 0.03
+		formatString: 0.0%
+		displayFolder: 3 IPCA
+		lineageTag: 655772b6-4ca3-593b-bf0a-681632d7ca6c
+
+	measure 'IPCA Teto' = 0.045
+		formatString: 0.0%
+		displayFolder: 3 IPCA
+		lineageTag: 06e943e7-85ff-5862-b14d-23256217c567
+
+	measure 'IPCA Piso' = 0.015
+		formatString: 0.0%
+		displayFolder: 3 IPCA
+		lineageTag: 12f62c99-6a18-5c82-ae0a-0186178317c3
+
+	measure 'IPCA Distância do Teto' = IF(NOT ISBLANK([IPCA 12m]), ([IPCA Teto] - [IPCA 12m]) * 100)
+		formatString: +0.00" p.p.";-0.00" p.p.";0.00" p.p."
+		displayFolder: 3 IPCA
+		lineageTag: 5d8f5aaa-8c8d-5d72-bc20-ad4a19776fa4
+
+	measure 'Dólar Médio' = AVERAGE(Dolar_Venda[Dolar_Venda])
+		formatString: "R$ "#,0.00
+		displayFolder: 4 Dólar
+		lineageTag: 845b94cf-0396-5d83-8c72-a930a438382e
+
+	measure 'Dólar Atual' = LASTNONBLANKVALUE(Dolar_Venda[Data], AVERAGE(Dolar_Venda[Dolar_Venda]))
+		formatString: "R$ "#,0.00
+		displayFolder: 4 Dólar
+		lineageTag: 6f2ea5d6-7eee-54d1-8fa2-8dfb0079c737
+
+	measure 'Dólar Máximo' = MAX(Dolar_Venda[Dolar_Venda])
+		formatString: "R$ "#,0.00
+		displayFolder: 4 Dólar
+		lineageTag: f6534692-6b6c-5f6f-a899-5718ab193f69
+
+	measure 'Dólar Mínimo' = MIN(Dolar_Venda[Dolar_Venda])
+		formatString: "R$ "#,0.00
+		displayFolder: 4 Dólar
+		lineageTag: 0e1ad6cd-4fa7-55da-a305-aa39d64616df
+
+	measure 'Dólar Var 30d' =
+			VAR d = MAX(Dolar_Venda[Data])
+			VAR atual = [Dólar Atual]
+			VAR ant =
+			    CALCULATE(
+			        LASTNONBLANKVALUE(Dolar_Venda[Data], AVERAGE(Dolar_Venda[Dolar_Venda])),
+			        REMOVEFILTERS(Calendar),
+			        REMOVEFILTERS(Dolar_Venda),
+			        Dolar_Venda[Data] <= d - 30
+			    )
+			RETURN DIVIDE(atual - ant, ant)
+		formatString: +0.00%;-0.00%;0.00%
+		displayFolder: 4 Dólar
+		lineageTag: 1b463888-ff14-5600-91e6-b5866c9e596f
+
+	measure 'Dólar Var 12m' =
+			VAR d = MAX(Dolar_Venda[Data])
+			VAR atual = [Dólar Atual]
+			VAR ant =
+			    CALCULATE(
+			        LASTNONBLANKVALUE(Dolar_Venda[Data], AVERAGE(Dolar_Venda[Dolar_Venda])),
+			        REMOVEFILTERS(Calendar),
+			        REMOVEFILTERS(Dolar_Venda),
+			        Dolar_Venda[Data] <= EDATE(d, -12)
+			    )
+			RETURN DIVIDE(atual - ant, ant)
+		formatString: +0.00%;-0.00%;0.00%
+		displayFolder: 4 Dólar
+		lineageTag: 25582b08-908e-51f6-af2a-066651d7803e
+
+	measure 'Dólar Var no Período' =
+			VAR dMin = MIN(Dolar_Venda[Data])
+			VAR atual = [Dólar Atual]
+			VAR ant =
+			    CALCULATE(
+			        LASTNONBLANKVALUE(Dolar_Venda[Data], AVERAGE(Dolar_Venda[Dolar_Venda])),
+			        REMOVEFILTERS(Calendar),
+			        REMOVEFILTERS(Dolar_Venda),
+			        Dolar_Venda[Data] < dMin
+			    )
+			RETURN DIVIDE(atual - ant, ant)
+		formatString: +0.00%;-0.00%;0.00%
+		displayFolder: 4 Dólar
+		lineageTag: e3eada61-20d5-5d55-a6c6-e460216f1a85
+
+	measure 'Dólar MM30' =
+			VAR d = MAX(Calendar[Date])
+			RETURN
+			    CALCULATE(
+			        AVERAGE(Dolar_Venda[Dolar_Venda]),
+			        REMOVEFILTERS(Calendar),
+			        Calendar[Date] > d - 30,
+			        Calendar[Date] <= d
+			    )
+		formatString: "R$ "#,0.00
+		displayFolder: 4 Dólar
+		lineageTag: a1a6fde8-684d-57ce-9361-aadefd8a0a7d
+
+	measure 'Dólar MM90' =
+			VAR d = MAX(Calendar[Date])
+			RETURN
+			    CALCULATE(
+			        AVERAGE(Dolar_Venda[Dolar_Venda]),
+			        REMOVEFILTERS(Calendar),
+			        Calendar[Date] > d - 90,
+			        Calendar[Date] <= d
+			    )
+		formatString: "R$ "#,0.00
+		displayFolder: 4 Dólar
+		lineageTag: 5dd08afa-8f41-5cc8-b05a-9f72695a0e63
+
+	measure 'Volatilidade Dólar' = IF(COUNT(Dolar_Venda[Retorno]) > 1, STDEV.S(Dolar_Venda[Retorno]) * SQRT(252))
+		formatString: 0.00%
+		displayFolder: 4 Dólar
+		lineageTag: 6f644ae2-8087-588d-8b19-063efe9c7343
+
+	measure 'Juro Real Meta' =
+			IF(
+			    NOT ISBLANK([Selic Meta]) && NOT ISBLANK([IPCA 12m]),
+			    DIVIDE(1 + [Selic Meta], 1 + [IPCA 12m]) - 1
+			)
+		formatString: 0.00%
+		displayFolder: 5 Cruzamentos
+		lineageTag: e9eca819-cb1d-5950-a2a1-291d8351f378
+
+	measure 'Juro Real Ex-post' =
+			IF(
+			    NOT ISBLANK([CDI Acum 12m]) && NOT ISBLANK([IPCA 12m]),
+			    DIVIDE(1 + [CDI Acum 12m], 1 + [IPCA 12m]) - 1
+			)
+		formatString: 0.00%
+		displayFolder: 5 Cruzamentos
+		lineageTag: 128dae6e-ce52-520f-bb2d-bf3f4b05ed75
+
+	measure 'Correlação Selic x Dólar' =
+			VAR t =
+			    FILTER(
+			        ADDCOLUMNS(VALUES(Calendar[MesInicio]), "@x", [Selic Meta], "@y", [Dólar Atual]),
+			        NOT ISBLANK([@x]) && NOT ISBLANK([@y])
+			    )
+			VAR n = COUNTROWS(t)
+			VAR sx = SUMX(t, [@x])
+			VAR sy = SUMX(t, [@y])
+			VAR sxy = SUMX(t, [@x] * [@y])
+			VAR sxx = SUMX(t, [@x] ^ 2)
+			VAR syy = SUMX(t, [@y] ^ 2)
+			RETURN IF(n > 2, DIVIDE(n * sxy - sx * sy, SQRT((n * sxx - sx ^ 2) * (n * syy - sy ^ 2))))
+		formatString: 0.00
+		displayFolder: 5 Cruzamentos
+		lineageTag: 2269687c-58af-58c8-bd98-19a1c1628522
+
+	measure 'Correlação Selic x IPCA' =
+			VAR t =
+			    FILTER(
+			        ADDCOLUMNS(VALUES(Calendar[MesInicio]), "@x", [Selic Meta], "@y", [IPCA 12m]),
+			        NOT ISBLANK([@x]) && NOT ISBLANK([@y])
+			    )
+			VAR n = COUNTROWS(t)
+			VAR sx = SUMX(t, [@x])
+			VAR sy = SUMX(t, [@y])
+			VAR sxy = SUMX(t, [@x] * [@y])
+			VAR sxx = SUMX(t, [@x] ^ 2)
+			VAR syy = SUMX(t, [@y] ^ 2)
+			RETURN IF(n > 2, DIVIDE(n * sxy - sx * sy, SQRT((n * sxx - sx ^ 2) * (n * syy - sy ^ 2))))
+		formatString: 0.00
+		displayFolder: 5 Cruzamentos
+		lineageTag: 57b3c469-e9a2-5f2d-99da-2005f793f946
+
+	column Coluna
+		dataType: string
+		isHidden
+		lineageTag: ff6defca-bc7a-5fa1-bb7c-35cc5063a562
+		summarizeBy: none
+		sourceColumn: Coluna
+
+	partition Medidas = m
+		mode: import
+		source = #table(type table [Coluna = text], {})
+

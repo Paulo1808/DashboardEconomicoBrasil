@@ -1,0 +1,52 @@
+expression fnBCB =
+		let
+		    fnBCB = (codigo as number, nomeValor as text) as table =>
+		        let
+		            AnoIni = 2019,
+		            AnoFim = Date.Year(Date.From(DateTime.LocalNow())),
+		            Anos = List.Numbers(AnoIni, AnoFim - AnoIni + 1),
+		            BuscarAno = (ano as number) as list =>
+		                let
+		                    Tentar = (n as number) as list =>
+		                        let
+		                            Consulta = [
+		                                formato = "json",
+		                                dataInicial = "01/01/" & Number.ToText(ano),
+		                                dataFinal = "31/12/" & Number.ToText(ano)
+		                            ],
+		                            Resp = Web.Contents(
+		                                "https://api.bcb.gov.br",
+		                                [
+		                                    RelativePath = "dados/serie/bcdata.sgs." & Number.ToText(codigo) & "/dados",
+		                                    Query = if n = 0 then Consulta else Consulta & [nocache = Number.ToText(n)],
+		                                    Headers = [#"Cache-Control" = "no-cache"],
+		                                    ManualStatusHandling = {304, 400, 404, 429, 500, 502, 503, 504},
+		                                    IsRetry = n > 0
+		                                ]
+		                            ),
+		                            Status = Value.Metadata(Resp)[Response.Status]
+		                        in
+		                            if Status = 200 then
+		                                Json.Document(Resp)
+		                            else if n >= 5 then
+		                                error "BCB serie " & Number.ToText(codigo) & ", ano " & Number.ToText(ano) & ": HTTP " & Number.ToText(Status)
+		                            else
+		                                Function.InvokeAfter(() => @Tentar(n + 1), #duration(0, 0, 0, 3))
+		                in
+		                    Tentar(0),
+		            Fonte = List.Combine(List.Transform(Anos, BuscarAno)),
+		            Tabela = Table.FromRecords(Fonte),
+		            Tipada = Table.TransformColumns(
+		                Tabela,
+		                {
+		                    {"data", each Date.FromText(_, [Format = "dd/MM/yyyy", Culture = "pt-BR"]), type date},
+		                    {"valor", each Number.FromText(_, "en-US"), type number}
+		                }
+		            ),
+		            Renomeada = Table.RenameColumns(Tipada, {{"data", "Data"}, {"valor", nomeValor}})
+		        in
+		            Renomeada
+		in
+		    fnBCB
+	lineageTag: 2b3445f6-f4d4-5296-a178-3e37a18e789a
+

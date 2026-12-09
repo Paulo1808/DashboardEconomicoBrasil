@@ -1,0 +1,23 @@
+table CDI_Diario
+	lineageTag: 1e768807-e18a-55af-8588-0e1264683c13
+
+	column Data
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 4f5ddf0d-8fd9-5260-a893-0dfe0a1ecb07
+		summarizeBy: none
+		sourceColumn: Data
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column CDI_Diario
+		dataType: double
+		formatString: 0.000000
+		lineageTag: 6b42aa52-f4d0-5408-8566-70a9437610e1
+		summarizeBy: sum
+		sourceColumn: CDI_Diario
+
+	partition CDI_Diario = m
+		mode: import
+		source = fnBCB(12, "CDI_Diario")
+

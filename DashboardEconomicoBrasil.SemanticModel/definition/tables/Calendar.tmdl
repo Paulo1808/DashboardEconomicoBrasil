@@ -1,0 +1,61 @@
+table Calendar
+	lineageTag: 4f54ce66-6e81-520f-9117-5069a524dcb0
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: dd/mm/yyyy
+		lineageTag: 7d027500-7136-5edd-8a1b-3bafa9d1cf3d
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Ano
+		dataType: int64
+		formatString: 0
+		lineageTag: a3a5c3df-85a3-5cb3-a347-226c47562845
+		summarizeBy: none
+		sourceColumn: Ano
+
+	column MesNum
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 250412d0-9bc0-528c-9494-24a0339081e0
+		summarizeBy: none
+		sourceColumn: MesNum
+
+	column MesNome
+		dataType: string
+		lineageTag: 3b07fa3e-3dc2-514f-9c0c-b98ca5d90fa2
+		summarizeBy: none
+		sourceColumn: MesNome
+		sortByColumn: MesNum
+
+	column MesInicio
+		dataType: dateTime
+		formatString: mmm/yy
+		lineageTag: 63b15a61-b856-51c6-a6ff-74ce80065c79
+		summarizeBy: none
+		sourceColumn: MesInicio
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Calendar = m
+		mode: import
+		source =
+				let
+				    Inicio = #date(2019, 1, 1),
+				    Fim = Date.From(DateTime.LocalNow()),
+				    Dias = List.Dates(Inicio, Duration.Days(Fim - Inicio) + 1, #duration(1, 0, 0, 0)),
+				    Tabela = Table.FromList(Dias, Splitter.SplitByNothing(), {"Date"}, null, ExtraValues.Error),
+				    Tipada = Table.TransformColumnTypes(Tabela, {{"Date", type date}}),
+				    ColAno = Table.AddColumn(Tipada, "Ano", each Date.Year([Date]), Int64.Type),
+				    ColMesNum = Table.AddColumn(ColAno, "MesNum", each Date.Month([Date]), Int64.Type),
+				    ColMesNome = Table.AddColumn(ColMesNum, "MesNome", each {"jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"}{Date.Month([Date]) - 1}, type text),
+				    ColMesInicio = Table.AddColumn(ColMesNome, "MesInicio", each Date.StartOfMonth([Date]), type date)
+				in
+				    ColMesInicio
+
